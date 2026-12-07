@@ -1,0 +1,19 @@
+# Виртуальное окружение
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Pytest
+.pytest_cache/
+
+# Переменные окружения
+.env
+
+# Результаты тестирования
+.coverage
+htmlcov/
+
+# Настройки редакторов
+.idea/

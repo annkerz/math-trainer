@@ -1,0 +1,536 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Math Trainer",
+    "description": "API для тренажёра устного счёта",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/": {
+      "get": {
+        "summary": "Read Root",
+        "operationId": "read_root__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "Health Check",
+        "operationId": "health_check_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/exercises": {
+      "get": {
+        "summary": "Get Exercise",
+        "operationId": "get_exercise_exercises_get",
+        "parameters": [
+          {
+            "name": "operation",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "addition",
+                "subtraction",
+                "multiplication",
+                "division",
+                "all"
+              ],
+              "type": "string",
+              "default": "all",
+              "title": "Operation"
+            }
+          },
+          {
+            "name": "difficulty",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "easy",
+                "medium",
+                "hard"
+              ],
+              "type": "string",
+              "default": "easy",
+              "title": "Difficulty"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExerciseResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sessions": {
+      "post": {
+        "summary": "Start Session",
+        "operationId": "start_session_sessions_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SessionCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionCreateResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sessions/{session_id}/answers": {
+      "post": {
+        "summary": "Answer Session",
+        "operationId": "answer_session_sessions__session_id__answers_post",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SessionAnswerRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionAnswerResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sessions/{session_id}/results": {
+      "get": {
+        "summary": "Get Results",
+        "operationId": "get_results_sessions__session_id__results_get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionResultResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ExerciseResponse": {
+        "properties": {
+          "first_number": {
+            "type": "integer",
+            "title": "First Number"
+          },
+          "second_number": {
+            "type": "integer",
+            "title": "Second Number"
+          },
+          "operation": {
+            "type": "string",
+            "title": "Operation"
+          },
+          "symbol": {
+            "type": "string",
+            "title": "Symbol"
+          }
+        },
+        "type": "object",
+        "required": [
+          "first_number",
+          "second_number",
+          "operation",
+          "symbol"
+        ],
+        "title": "ExerciseResponse"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "SessionAnswerRequest": {
+        "properties": {
+          "user_answer": {
+            "type": "integer",
+            "title": "User Answer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "user_answer"
+        ],
+        "title": "SessionAnswerRequest"
+      },
+      "SessionAnswerResponse": {
+        "properties": {
+          "is_correct": {
+            "type": "boolean",
+            "title": "Is Correct"
+          },
+          "correct_answer": {
+            "type": "integer",
+            "title": "Correct Answer"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "completed_exercises": {
+            "type": "integer",
+            "title": "Completed Exercises"
+          },
+          "total_exercises": {
+            "type": "integer",
+            "title": "Total Exercises"
+          },
+          "correct_answers": {
+            "type": "integer",
+            "title": "Correct Answers"
+          },
+          "incorrect_answers": {
+            "type": "integer",
+            "title": "Incorrect Answers"
+          },
+          "accuracy": {
+            "type": "number",
+            "title": "Accuracy"
+          },
+          "current_streak": {
+            "type": "integer",
+            "title": "Current Streak"
+          },
+          "best_streak": {
+            "type": "integer",
+            "title": "Best Streak"
+          },
+          "is_finished": {
+            "type": "boolean",
+            "title": "Is Finished"
+          },
+          "next_exercise": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ExerciseResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "is_correct",
+          "correct_answer",
+          "message",
+          "completed_exercises",
+          "total_exercises",
+          "correct_answers",
+          "incorrect_answers",
+          "accuracy",
+          "current_streak",
+          "best_streak",
+          "is_finished"
+        ],
+        "title": "SessionAnswerResponse"
+      },
+      "SessionCreateRequest": {
+        "properties": {
+          "operation": {
+            "type": "string",
+            "enum": [
+              "addition",
+              "subtraction",
+              "multiplication",
+              "division",
+              "all"
+            ],
+            "title": "Operation",
+            "default": "all"
+          },
+          "difficulty": {
+            "type": "string",
+            "enum": [
+              "easy",
+              "medium",
+              "hard"
+            ],
+            "title": "Difficulty",
+            "default": "easy"
+          },
+          "total_exercises": {
+            "type": "integer",
+            "maximum": 50.0,
+            "minimum": 1.0,
+            "title": "Total Exercises",
+            "default": 10
+          }
+        },
+        "type": "object",
+        "title": "SessionCreateRequest"
+      },
+      "SessionCreateResponse": {
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "title": "Session Id"
+          },
+          "operation": {
+            "type": "string",
+            "title": "Operation"
+          },
+          "difficulty": {
+            "type": "string",
+            "title": "Difficulty"
+          },
+          "total_exercises": {
+            "type": "integer",
+            "title": "Total Exercises"
+          },
+          "completed_exercises": {
+            "type": "integer",
+            "title": "Completed Exercises"
+          },
+          "current_exercise": {
+            "$ref": "#/components/schemas/ExerciseResponse"
+          },
+          "is_finished": {
+            "type": "boolean",
+            "title": "Is Finished"
+          }
+        },
+        "type": "object",
+        "required": [
+          "session_id",
+          "operation",
+          "difficulty",
+          "total_exercises",
+          "completed_exercises",
+          "current_exercise",
+          "is_finished"
+        ],
+        "title": "SessionCreateResponse"
+      },
+      "SessionResultResponse": {
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "title": "Session Id"
+          },
+          "operation": {
+            "type": "string",
+            "title": "Operation"
+          },
+          "difficulty": {
+            "type": "string",
+            "title": "Difficulty"
+          },
+          "total_exercises": {
+            "type": "integer",
+            "title": "Total Exercises"
+          },
+          "completed_exercises": {
+            "type": "integer",
+            "title": "Completed Exercises"
+          },
+          "correct_answers": {
+            "type": "integer",
+            "title": "Correct Answers"
+          },
+          "incorrect_answers": {
+            "type": "integer",
+            "title": "Incorrect Answers"
+          },
+          "accuracy": {
+            "type": "number",
+            "title": "Accuracy"
+          },
+          "best_streak": {
+            "type": "integer",
+            "title": "Best Streak"
+          },
+          "is_finished": {
+            "type": "boolean",
+            "title": "Is Finished"
+          }
+        },
+        "type": "object",
+        "required": [
+          "session_id",
+          "operation",
+          "difficulty",
+          "total_exercises",
+          "completed_exercises",
+          "correct_answers",
+          "incorrect_answers",
+          "accuracy",
+          "best_streak",
+          "is_finished"
+        ],
+        "title": "SessionResultResponse"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

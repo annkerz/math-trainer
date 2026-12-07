@@ -1,0 +1,8 @@
+services:
+  api:
+    build: .
+    image: math-trainer:local
+    container_name: math-trainer
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
