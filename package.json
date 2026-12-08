@@ -1,0 +1,33 @@
+{
+  "name": "math-trainer",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Тренажёр устного счёта — серверное приложение для\r генерации математических примеров и проверки ответов пользователей.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+  "dev": "vite",
+  "build": "vite build",
+  "preview": "vite preview",
+  "test": "vitest run",
+  "test:watch": "vitest"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/annkerz/math-trainer.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/annkerz/math-trainer/issues"
+  },
+  "homepage": "https://github.com/annkerz/math-trainer#readme",
+  "devDependencies": {
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

@@ -17,3 +17,13 @@ htmlcov/
 
 # Настройки редакторов
 .idea/
+
+# Node.js
+node_modules/
+frontend/dist/
+
+# Vite
+.vite/
+
+# Vitest
+.vitest/
