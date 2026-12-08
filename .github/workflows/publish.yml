@@ -1,4 +1,5 @@
-name: Publish documentation and Docker image
+
+name: Publish website and Docker image
 
 on:
   push:
@@ -12,9 +13,9 @@ permissions:
 
 jobs:
 
-  # Публикация документации
-  publish-docs:
-    name: Publish OpenAPI documentation
+  # Сборка и публикация сайта
+  publish-site:
+    name: Publish website and documentation
     runs-on: ubuntu-latest
 
     permissions:
@@ -30,26 +31,51 @@ jobs:
       - name: Download repository
         uses: actions/checkout@v7
 
+      # Устанавливаем Python для генерации OpenAPI
       - name: Install Python
         uses: actions/setup-python@v7
         with:
           python-version: "3.13"
 
-      - name: Install dependencies
+      - name: Install Python dependencies
         run: python -m pip install -r requirements.txt
 
-      - name: Generate OpenAPI documentation
+      # Генерируем документацию
+      - name: Generate OpenAPI
         run: python export_openapi.py
 
+      # Устанавливаем Node.js
+      - name: Install Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      # Собираем frontend
+      - name: Build frontend
+        run: npm run build
+
+      # Объединяем frontend и Swagger
+      - name: Prepare website
+        run: |
+          mkdir -p site/api-docs
+          cp -a frontend/dist/. site/
+          cp -a docs/. site/api-docs/
+
+      # Настраиваем GitHub Pages
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6
 
-      - name: Upload documentation
-        uses: actions/upload-pages-artifact@v3
+      - name: Upload website
+        uses: actions/upload-pages-artifact@v5
         with:
-          path: ./docs
+          path: ./site
 
-      - name: Deploy to GitHub Pages
+      # Публикуем сайт
+      - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@v5
 
