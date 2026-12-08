@@ -73,7 +73,7 @@ document.querySelector('#app').innerHTML = `
                 <select id="difficulty">
                     <option value="easy">Лёгкая</option>
                     <option value="medium">Средняя</option>
-                    <option value="hard">Сложная</option>
+                    <option value="hard">Тяжёлая</option>
                 </select>
 
                 <label for="total-exercises">
