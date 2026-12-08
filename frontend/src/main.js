@@ -14,7 +14,6 @@ document.querySelector('#app').innerHTML = `
     <main class="container">
 
         <header class="header">
-            <div class="logo">🧮</div>
             <h1>Math Trainer</h1>
             <p class="subtitle">Тренажёр устного счёта</p>
         </header>
