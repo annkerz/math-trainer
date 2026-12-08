@@ -1,5 +1,3 @@
-from fastapi.middleware.cors import CORSMiddleware
-
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException
