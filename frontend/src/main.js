@@ -4,10 +4,10 @@ import {
     normalizeServerUrl,
     isValidExerciseCount,
     formatExercise,
-    calculateProgress
+    calculateProgress,
+    saveServerUrl,
+    loadServerUrl
 } from './utils.js';
-
-const STORAGE_KEY = 'math-trainer-server-url';
 
 // Создаём HTML-разметку приложения.
 document.querySelector('#app').innerHTML = `
@@ -199,7 +199,22 @@ function setMessage(element, message, type = '') {
     element.className = type;
 }
 
+// Настройки доступа к локальному серверу.
+function getLocalNetworkOptions(serverAddress) {
+    const hostname = new URL(serverAddress).hostname;
 
+    if (
+        hostname === 'localhost' ||
+        hostname === '127.0.0.1' ||
+        hostname === '[::1]'
+    ) {
+        return {
+            targetAddressSpace: 'loopback'
+        };
+    }
+
+    return {};
+}
 
 // Универсальная функция отправки запросов к API.
 async function requestApi(path, options = {}) {
@@ -217,6 +232,7 @@ async function requestApi(path, options = {}) {
 
     const response = await fetch(`${serverUrl}${path}`, {
         ...options,
+        ...getLocalNetworkOptions(serverUrl),
         headers
     });
 
@@ -247,7 +263,9 @@ async function checkConnection(url) {
     );
 
     try {
-        const response = await fetch(`${url}/health`);
+        const response = await fetch(`${url}/health`, {
+            ...getLocalNetworkOptions(url)
+        });
 
         if (!response.ok) {
             throw new Error('Ошибка сервера');
@@ -290,7 +308,7 @@ async function checkConnection(url) {
 
 
 // Загружаем ранее сохранённый адрес.
-const savedUrl = localStorage.getItem(STORAGE_KEY);
+const savedUrl = loadServerUrl();
 
 if (savedUrl) {
     serverInput.value = savedUrl;
@@ -311,9 +329,8 @@ form.addEventListener('submit', async (event) => {
     trainingSettings.classList.add('hidden');
 
     try {
-        const normalizedUrl = normalizeServerUrl(serverInput.value);
+        const normalizedUrl = saveServerUrl(serverInput.value);
 
-        localStorage.setItem(STORAGE_KEY, normalizedUrl);
         serverInput.value = normalizedUrl;
 
         await checkConnection(normalizedUrl);

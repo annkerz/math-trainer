@@ -9,11 +9,11 @@
     "test": "tests"
   },
   "scripts": {
-  "dev": "vite",
-  "build": "vite build",
-  "preview": "vite preview",
-  "test": "vitest run",
-  "test:watch": "vitest"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "repository": {
     "type": "git",
@@ -27,6 +27,7 @@
   },
   "homepage": "https://github.com/annkerz/math-trainer#readme",
   "devDependencies": {
+    "jsdom": "^31.0.1",
     "vite": "^8.4.2",
     "vitest": "^5.1.2"
   }

@@ -87,3 +87,39 @@ export function calculateProgress(completed, total) {
 
     return (completed / total) * 100;
 }
+
+// Название ключа для хранения адреса сервера.
+export const STORAGE_KEY = 'math-trainer-server-url';
+
+
+// Сохраняем адрес сервера.
+export function saveServerUrl(value, storage = globalThis.localStorage) {
+    const normalizedUrl = normalizeServerUrl(value);
+
+    storage.setItem(STORAGE_KEY, normalizedUrl);
+
+    return normalizedUrl;
+}
+
+
+// Получаем сохранённый адрес.
+export function loadServerUrl(storage = globalThis.localStorage) {
+    const savedUrl = storage.getItem(STORAGE_KEY);
+
+    if (!savedUrl) {
+        return null;
+    }
+
+    try {
+        const normalizedUrl = normalizeServerUrl(savedUrl);
+
+        storage.setItem(STORAGE_KEY, normalizedUrl);
+
+        return normalizedUrl;
+
+    } catch {
+        storage.removeItem(STORAGE_KEY);
+
+        return null;
+    }
+}

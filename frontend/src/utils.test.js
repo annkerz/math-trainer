@@ -1,10 +1,18 @@
-import { describe, it, expect } from 'vitest';
+import {
+    describe,
+    it,
+    expect,
+    beforeEach
+} from 'vitest';
 
 import {
     normalizeServerUrl,
     isValidExerciseCount,
     formatExercise,
-    calculateProgress
+    calculateProgress,
+    STORAGE_KEY,
+    saveServerUrl,
+    loadServerUrl
 } from './utils.js';
 
 
@@ -111,5 +119,64 @@ describe('calculateProgress', () => {
         expect(() => calculateProgress(11, 10)).toThrow();
 
         expect(() => calculateProgress(5, 0)).toThrow();
+    });
+});
+
+// Тестирование localStorage.
+describe('Server address storage', () => {
+
+    beforeEach(() => {
+        localStorage.clear();
+    });
+
+    it('возвращает null, если адрес не сохранён', () => {
+        expect(loadServerUrl()).toBe(null);
+    });
+
+    it('сохраняет адрес сервера', () => {
+        const result = saveServerUrl(
+            'http://localhost:8000'
+        );
+
+        expect(result).toBe('http://localhost:8000');
+
+        expect(
+            localStorage.getItem(STORAGE_KEY)
+        ).toBe('http://localhost:8000');
+    });
+
+    it('загружает ранее сохранённый адрес', () => {
+        localStorage.setItem(
+            STORAGE_KEY,
+            'http://localhost:8000'
+        );
+
+        expect(loadServerUrl()).toBe(
+            'http://localhost:8000'
+        );
+    });
+
+    it('нормализует сохранённый адрес', () => {
+        localStorage.setItem(
+            STORAGE_KEY,
+            'http://localhost:8000/'
+        );
+
+        expect(loadServerUrl()).toBe(
+            'http://localhost:8000'
+        );
+    });
+
+    it('удаляет некорректный сохранённый адрес', () => {
+        localStorage.setItem(
+            STORAGE_KEY,
+            'ftp://localhost:8000'
+        );
+
+        expect(loadServerUrl()).toBe(null);
+
+        expect(
+            localStorage.getItem(STORAGE_KEY)
+        ).toBe(null);
     });
 });

@@ -4,7 +4,7 @@ export default defineConfig({
     test: {
         include: ['frontend/src/**/*.test.js'],
 
-        environment: 'node',
+        environment: 'jsdom',
 
         clearMocks: true
     }
